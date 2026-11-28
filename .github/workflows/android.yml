@@ -17,11 +17,13 @@ jobs:
           java-version: 17
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
 
-      - name: Install required packages
+      - name: Install build tools and platform
         run: |
-          sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "platform-tools" || true
+          sdkmanager --install "platforms;android-34" "build-tools;34.0.0"
 
       - name: Build debug APK
         run: |
